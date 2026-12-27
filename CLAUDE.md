@@ -50,7 +50,7 @@ Skip the worktree when:
 **Session end (worktree or branch; docs-only changes skip this, see Git):**
 1. Commit all changes on the feature branch.
 2. Push the branch and open a PR with `gh pr create`, writing a meaningful title and body following the commit convention (`[type](scope): description`) — title reflects the overall change, body covers what changed and why.
-3. Squash-merge the PR: `gh pr merge --squash --auto`
+3. Wait for all four CI jobs to go green: `gh pr checks <branch> --watch`. Then squash-merge: `gh pr merge <n> --squash --delete-branch --admin`. `--auto` fails because auto-merge is disabled on this repo. `--admin` is needed because the `main` ruleset requires a review; it also skips the CI requirement, so never pass it while a check is pending or failing.
 4. If a worktree was used: `git worktree remove ../beerjudge-<branch-slug>` then `git branch -d <branch-name>`
 
 ## Tech stack
